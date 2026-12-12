@@ -901,3 +901,15 @@ h2 {
         padding: 30px 15px;
     }
 }
+
+
+@media (max-width: 600px) {
+    .imagem-astro {
+        display: block;
+        width: 85%;
+        max-width: 360px;
+        height: auto;
+        margin: 25px auto;
+        object-fit: contain;
+    }
+}
