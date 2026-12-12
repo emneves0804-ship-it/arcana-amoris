@@ -1,0 +1,903 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+:root {
+    --vinho: #36070A;
+    --vinho-profundo: #230407;
+    --vinho-claro: #541116;
+    --ouro: #B48635;
+    --ouro-claro: #D6A759;
+    --marfim: #E7CB9D;
+    --texto: #F1E5D4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--texto);
+    font-family: 'Cormorant Garamond', serif;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(111, 35, 30, 0.45),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            var(--vinho-profundo),
+            var(--vinho) 50%,
+            #2D0609
+        );
+
+    overflow-x: hidden;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 24px;
+}
+
+.inicio {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 920px;
+    min-height: 680px;
+    padding: 90px 75px;
+    text-align: center;
+
+    border: 1px solid rgba(214, 167, 89, 0.65);
+border-radius: 8px;
+box-shadow: 0 0 25px rgba(214, 167, 89, 0.12);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(65, 12, 15, 0.72),
+            rgba(35, 4, 7, 0.82)
+        );
+
+    border: 1px solid rgba(180, 134, 53, 0.85);
+
+    box-shadow:
+        0 0 0 7px rgba(180, 134, 53, 0.08),
+        0 20px 90px rgba(0, 0, 0, 0.45);
+}
+
+.inicio::before {
+    content: "✦";
+    position: absolute;
+    top: 18px;
+    left: 24px;
+    color: var(--ouro);
+    font-size: 25px;
+}
+
+.inicio::after {
+    content: "✦";
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    color: var(--ouro);
+    font-size: 25px;
+}
+
+
+    .data {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #D6A759;
+}
+
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 500;
+    font-size: clamp(35px, 7vw, 70px);
+    letter-spacing: 4px;
+    color: var(--ouro-claro);
+
+    text-shadow:
+        0 2px 15px rgba(214, 167, 89, 0.22);
+}
+
+.subtitulo {
+    margin-top: 15px;
+    color: var(--marfim);
+    font-size: 25px;
+    font-style: italic;
+}
+
+.ornamento {
+    margin: 38px 0;
+    color: var(--ouro);
+    font-size: 30px;
+    letter-spacing: 12px;
+}
+
+h2 {
+    margin-bottom: 28px;
+    color: var(--ouro-claro);
+    font-family: 'Cinzel', serif;
+    font-size: clamp(17px, 3vw, 24px);
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.mensagem {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--texto);
+    font-size: 24px;
+    line-height: 1.7;
+}
+
+.assinatura {
+    margin-top: 45px;
+    color: var(--marfim);
+    font-size: 25px;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    #app {
+        padding: 28px 16px;
+    }
+
+    .inicio {
+        min-height: auto;
+        padding: 65px 25px;
+    }
+
+    .data {
+        letter-spacing: 4px;
+    }
+
+    .subtitulo {
+        font-size: 21px;
+    }
+
+    .mensagem {
+        font-size: 21px;
+    }
+}
+/* Flores decorativas ao fundo */
+.flores {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.75;
+}
+
+.flores img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fundo-esquerdo {
+    top: 15px;
+    left: 12px;
+    width: clamp(100px, 19vw, 190px);
+}
+
+.fundo-direito {
+    top: 15px;
+    right: 12px;
+    width: clamp(100px, 19vw, 190px);
+    transform: scaleX(-1);
+}
+
+.detalhe-esquerdo {
+    bottom: 15px;
+    left: 12px;
+    width: clamp(75px, 12vw, 125px);
+}
+
+.detalhe-direito {
+    bottom: 15px;
+    right: 12px;
+    width: clamp(75px, 12vw, 125px);
+    transform: scaleX(-1);
+}
+.inicio::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(214, 167, 89, 0.35);
+    border-radius: 5px;
+    pointer-events: none;
+    z-index: 0;
+}
+/* Revelação do título */
+.inicio h1 {
+    opacity: 0;
+    animation: revelarTitulo 2s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes revelarTitulo {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+/* Revelação suave dos lírios */
+.flores {
+    animation: revelarFlores 2.5s ease forwards;
+}
+
+@keyframes revelarFlores {
+    from {
+        opacity: 0;
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 0.75;
+        filter: blur(0);
+    }
+}
+/* Botão para acessar as cartas */
+.botao-cartas {
+    margin-top: 30px;
+    padding: 14px 32px;
+    background: transparent;
+    border: 1px solid #D6A759;
+    border-radius: 3px;
+
+    color: #E7CB9D;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.botao-cartas:hover {
+    background: #D6A759;
+    color: #35070B;
+    box-shadow: 0 0 18px rgba(214, 167, 89, 0.25);
+}
+
+.mesa-cartas {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 920px;
+    min-height: 680px;
+    padding: 90px 75px;
+    text-align: center;
+    border: 1px solid rgba(214, 167, 89, 0.65);
+    border-radius: 8px;
+    box-shadow: 0 0 25px rgba(214, 167, 89, 0.12);
+    background: linear-gradient(
+        145deg,
+        rgba(65, 12, 15, 0.72),
+        rgba(35, 4, 7, 0.82)
+    );
+}
+
+.mesa-cartas::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(214, 167, 89, 0.35);
+    border-radius: 5px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#mesa-cartas[hidden] {
+    display: none !important;
+}
+
+
+.grade-cartas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-top: 55px;
+    position: relative;
+    z-index: 1;
+}
+
+.carta-convidado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.nome-convidado {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #E7CB9D;
+}
+
+.carta-verso {
+    width: 170px;
+    height: 285px;
+    border: 2px solid #D6A759;
+    border-radius: 8px;
+    background:
+        linear-gradient(145deg, #4A1018, #260509);
+    box-shadow:
+        0 0 15px rgba(214, 167, 89, 0.12),
+        inset 0 0 0 7px rgba(214, 167, 89, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.carta-verso::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(214, 167, 89, 0.65);
+    border-radius: 4px;
+}
+
+.carta-verso:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(214, 167, 89, 0.3);
+
+    .carta-verso img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 5px;
+    position: absolute;
+    inset: 0;
+}
+}
+
+.simbolo-carta {
+    color: #D6A759;
+    font-size: 30px;
+    z-index: 1;
+}
+
+.texto-carta {
+    color: #E7CB9D;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    z-index: 1;
+}
+
+/* Ajuste definitivo do verso das cartas */
+
+.carta-verso {
+    width: 170px;
+    height: 300px;
+    padding: 0;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #D6A759;
+    border-radius: 8px;
+    background: #35070B;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* A imagem já possui sua própria ornamentação */
+.carta-verso::before {
+    display: none;
+}
+
+.carta-verso img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+}
+
+/* Movimento suave, sem aumentar a carta */
+.carta-verso:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(214, 167, 89, 0.25);
+}
+
+/* Animação de virada das cartas */
+
+.carta-flip {
+    width: 170px;
+    height: 300px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1000px;
+    display: block;
+}
+
+.carta-interior {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+}
+
+.carta-flip.virada .carta-interior {
+    transform: rotateY(180deg);
+}
+
+.face-carta {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid #D6A759;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-sizing: border-box;
+}
+
+.verso-carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.frente-carta {
+    
+    transform: rotateY(180deg);
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.imagem-arcano {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.numero-arcano {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: #D6A759;
+}
+
+.nome-arcano {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    color: #D6A759;
+}
+
+.texto-arcano {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.carta-flip:hover {
+    transform: translateY(-5px);
+}
+/* PERGAMINHO ARCANA AMORIS */
+
+.pergaminho {
+    width: 100%;
+    max-width: 620px;
+    margin: 45px auto;
+    padding: 55px 50px;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #F3E5C5 0%,
+            #E8D2A5 75%,
+            #D2B47C 100%
+        );
+
+    border: 2px solid #B58A45;
+    outline: 1px solid rgba(181, 138, 69, 0.6);
+    outline-offset: -10px;
+
+    color: #492B20;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        inset 0 0 35px rgba(128, 83, 35, 0.18);
+}
+
+/* Ornamentos */
+
+.ornamento-pergaminho {
+    color: #A77A37;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin: 12px 0 25px;
+}
+
+/* Título */
+
+.titulo-pergaminho {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #936B35;
+}
+
+/* Nome do Arcano */
+
+.pergaminho h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    color: #5A3022;
+    margin: 25px 0;
+}
+
+/* Divisor */
+
+.divisor-pergaminho {
+    color: #A77A37;
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+/* Texto */
+
+.pergaminho p:not(.titulo-pergaminho):not(.assinatura-pergaminho) {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Frase final */
+
+.pergaminho .frase-final {
+    font-style: italic;
+    font-weight: 600;
+    margin-top: 30px;
+}
+
+/* Assinatura */
+
+.assinatura-pergaminho {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #80582E;
+    margin-top: 25px;
+}
+
+/* ===== MESA DOS 22 ARCANOS ===== */
+
+.grade-cartas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 35px 20px;
+    width: 100%;
+    margin: 55px auto;
+}
+
+.carta-convidado {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.carta-flip {
+    width: 100%;
+    max-width: 170px;
+    aspect-ratio: 170 / 300;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.carta-interior,
+.face-carta {
+    width: 100%;
+    height: 100%;
+}
+
+.face-carta img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.informacao-arcano {
+    text-align: center;
+    color: #D6A759;
+}
+
+.informacao-arcano h3 {
+    font-family: "Cinzel", serif;
+    font-size: 15px;
+}
+
+.nome-convidado {
+    min-height: 20px;
+    color: #E7CB9D;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    #app {
+        padding: 25px 12px;
+    }
+
+    .mesa-cartas {
+        padding: 45px 15px;
+    }
+
+    .grade-cartas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px 10px;
+        margin-top: 35px;
+    }
+
+    .carta-flip {
+        max-width: 120px;
+    }
+
+    .nome-convidado {
+        font-size: 14px;
+    }
+
+    .informacao-arcano h3 {
+        font-size: 12px;
+    }
+}
+
+/* ===== AJUSTE FINAL DAS BORDAS DAS CARTAS ===== */
+
+.carta-flip {
+    border: none !important;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    width: 100%;
+    max-width: 170px;
+    aspect-ratio: 0.55;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.carta-interior {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.face-carta {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: none;
+    border-radius: 9px;
+}
+
+.face-carta img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    border: none;
+    border-radius: 9px;
+}
+
+@media (max-width: 600px) {
+    .carta-flip {
+        max-width: 120px;
+    }
+}
+
+
+
+/* ===== PERGAMINHOS ARCANA AMORIS ===== */
+
+.carta-convidado.mensagem-aberta {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.carta-convidado.mensagem-aberta .informacao-arcano {
+    width: 100%;
+}
+
+.pergaminho {
+    box-sizing: border-box;
+    width: min(100%, 760px);
+    margin: 25px auto;
+    padding: clamp(22px, 5vw, 48px);
+    background: linear-gradient(135deg, #F5EBD9, #E7D2B1, #F5EBD9);
+    border: 2px solid #D6A759;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    color: #401925;
+}
+
+.texto-mensagem {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(17px, 2.2vw, 21px);
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    color: #401925;
+}
+
+.botao-revelar {
+    margin: 18px auto;
+    padding: 12px 22px;
+    background: #401925;
+    color: #E7CB9D;
+    border: 1px solid #D6A759;
+    border-radius: 5px;
+    font-family: "Cinzel", serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.botao-revelar:hover {
+    background: #6D2935;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .pergaminho {
+        padding: 22px 18px;
+        margin: 20px auto;
+    }
+
+    .texto-mensagem {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+}
+
+
+/* ===== PÁGINA INDIVIDUAL DO ARCANO ===== */
+
+.pagina-mensagem {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 25px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.conteudo-mensagem {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 55px auto;
+}
+
+.imagem-arcano img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin: auto;
+    border: 2px solid #D6A759;
+    border-radius: 9px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.pergaminho-pagina {
+    box-sizing: border-box;
+    width: 100%;
+    padding: clamp(25px, 5vw, 50px);
+    background: linear-gradient(135deg, #F5EBD9, #E7D2B1, #F5EBD9);
+    border: 2px solid #D6A759;
+    border-radius: 5px;
+    color: #401925;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.identificacao {
+    font-family: "Cinzel", serif;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.pergaminho-pagina h2 {
+    font-family: "Cinzel", serif;
+    font-size: clamp(23px, 3vw, 32px);
+    margin: 15px 0;
+    color: #401925;
+}
+
+.pergaminho-pagina h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    color: #6D2935;
+}
+
+#mensagem-personalizada {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+.botao-voltar {
+    padding: 13px 25px;
+    background: #401925;
+    color: #E7CB9D;
+    border: 1px solid #D6A759;
+    border-radius: 5px;
+    font-family: "Cinzel", serif;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .conteudo-mensagem {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin: 35px auto;
+    }
+
+    .imagem-arcano img {
+        max-width: 230px;
+    }
+
+    .pagina-mensagem {
+        padding: 30px 15px;
+    }
+}

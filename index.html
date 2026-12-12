@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#401925">
+
+    <title>Arcana Amoris — Uma memória, muitas histórias</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main id="app">
+
+    <!-- PÁGINA INICIAL -->
+    <section class="inicio">
+
+        <div class="flores fundo-esquerdo">
+            <img src="imagens/lirio-ornamental-dourado.png" alt="">
+        </div>
+
+        <div class="flores fundo-direito">
+            <img src="imagens/lirio-ornamental-dourado.png" alt="">
+        </div>
+
+        <div class="flores detalhe-esquerdo">
+            <img src="imagens/lirio-individual-dourado.png" alt="">
+        </div>
+
+        <div class="flores detalhe-direito">
+            <img src="imagens/lirio-detalhe-dourado.png" alt="">
+        </div>
+
+        <p class="data">12 · 12 · 2026</p>
+        <div class="astro">☾ ☼</div>
+
+        <h1>Arcana Amoris</h1>
+
+        <p class="subtitulo">
+            Uma memória, muitas histórias.
+        </p>
+
+        <div class="ornamento">✦ ❧ ✦</div>
+
+        <h2>Àqueles que fazem parte da minha história</h2>
+
+        <div class="astro">☾ ☼</div>
+
+        <img src="imagens/Sol.png" alt="Sol e Lua" class="imagem-astro">
+
+        <p class="mensagem">
+            A vida é feita de ciclos, mudanças e encontros
+            que, de alguma forma, acabam nos transformando.
+        </p>
+
+        <p class="assinatura">Com carinho, Eduardo.</p>
+
+        <button id="entrar-cartas" class="botao-cartas">
+            Descobrir minha carta
+        </button>
+
+    </section>
+
+
+    <!-- MESA DOS ARCANOS -->
+    <section class="mesa-cartas" id="mesa-cartas" hidden>
+
+        <p class="data">12 · 12 · 2026</p>
+
+        <div class="astro">☾ ✦ ☼</div>
+
+        <h2>A mesa dos Arcanos</h2>
+
+        <p class="mensagem">
+            Cada encontro deixa uma marca.
+            Descubra a carta que representa sua história.
+        </p>
+
+        <!-- As 22 cartas serão criadas pelo JavaScript -->
+        <div class="grade-cartas" id="grade-cartas"></div>
+
+        <!-- Área onde aparecerá a mensagem personalizada -->
+        <div id="area-revelacao" hidden></div>
+
+        <p class="assinatura">Com carinho, Eduardo.</p>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
