@@ -62,7 +62,7 @@ const significados = [
 
 
     const imagensArcanos = [
-        "arcano0.jpeg",
+        "Arcano0.jpeg",
         "Arcano01.jpg",
         "Arcano02.jpeg",
         "Arcano03.jpeg",
